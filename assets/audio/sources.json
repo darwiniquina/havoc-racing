@@ -1,0 +1,162 @@
+[
+  {
+    "sounds": "engine-fast",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "R20-37-Constant Fast Car Engine.flac",
+    "saveAs": "fx/R20-37-Constant_Fast_Car_Engine.flac",
+    "source": "https://archive.org/details/Red_Library_Cars_3",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "engine-v8",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "G13-16-Low Engine Idling.flac",
+    "saveAs": "fx/G13-16-Low_Engine_Idling.flac",
+    "source": "https://archive.org/details/GOLD_TAPE_13_13.1_Cars",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "skid",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "SKID/VEHSkid_Car skids in underground garage_CS_USC.flac",
+    "saveAs": "fx/VEHSkid_Car_skids_in_underground_garage_CS_USC.flac",
+    "source": "https://archive.org/details/SSE_Library_VEHICLES",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "skid-hard",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "SKID/VEHSkid_Big optical car skids_CS_USC.flac",
+    "saveAs": "fx/VEHSkid_Big_optical_car_skids_CS_USC.flac",
+    "source": "https://archive.org/details/SSE_Library_VEHICLES",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "boost",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "MISC/SCIMisc-FIREBALL_Fireball pass by; rise & fall; two takes_CS_USC.flac",
+    "saveAs": "fx/SCIMisc-FIREBALL_Fireball_pass_by_rise_fall_two_takes_CS_USC.flac",
+    "source": "https://archive.org/details/SSE_Library_SCIFI",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "boost, blast",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "G33-21-Medium Explosion with Debris.flac",
+    "saveAs": "fx/G33-21-Medium_Explosion_with_Debris.flac",
+    "source": "https://archive.org/details/GOLD_TAPE_33_Explosions_and_War",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "crash1",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "CAR/VEHCar-CRASH_Heavy automobile crash_CS_USC.flac",
+    "saveAs": "fx/VEHCar-CRASH_Heavy_automobile_crash_CS_USC.flac",
+    "source": "https://archive.org/details/SSE_Library_VEHICLES",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "crash2",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "CRASH & DEBRIS/DESTRCrsh_Big auto car crash with glass_CS_USC.flac",
+    "saveAs": "fx/DESTRCrsh_Big_auto_car_crash_with_glass_CS_USC.flac",
+    "source": "https://archive.org/details/SSE_Library_DESTRUCTION",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "hit1, hit2, land",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "CAR/VEHCar-CRASH_Heavy short car crash_CS_USC.flac",
+    "saveAs": "fx/VEHCar-CRASH_Heavy_short_car_crash_CS_USC.flac",
+    "source": "https://archive.org/details/SSE_Library_VEHICLES",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "scrape",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "CRASH & DEBRIS/DESTRCrsh_Various side swipes and metallic crashes;_CS_USC.flac",
+    "saveAs": "fx/DESTRCrsh_Various_side_swipes_and_metallic_crashes__CS_USC.flac",
+    "source": "https://archive.org/details/SSE_Library_DESTRUCTION",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "tyres",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "CRASH & DEBRIS/DESTRCrsh_Car drives fast; crash into a pile of tires_CS_USC.flac",
+    "saveAs": "fx/DESTRCrsh_Car_drives_fast_crash_into_a_pile_of_tires_CS_USC.flac",
+    "source": "https://archive.org/details/SSE_Library_DESTRUCTION",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "trick",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "WHOOSH/WHSH_Scifi swish by_CS_USC.flac",
+    "saveAs": "fx/WHSH_Scifi_swish_by_CS_USC.flac",
+    "source": "https://archive.org/details/SSE_Library_SWOOSHES",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "horn",
+    "by": "USC Cinema / Sunset Editorial Collection",
+    "recording": "R12-43-Old Car Horns.flac",
+    "saveAs": "fx/R12-43-Old_Car_Horns.flac",
+    "source": "https://archive.org/details/Red_Library_Bells_Horns_Whistles",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "song1",
+    "by": "Komiku",
+    "recording": "Komiku_-_19_-_Cat_Race_Challenge.mp3",
+    "saveAs": "music/Komiku_-_19_-_Cat_Race_Challenge.mp3",
+    "source": "https://archive.org/details/Komiku-Poupis_incredible_adventures",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "song2",
+    "by": "Komiku",
+    "recording": "Komiku - ULTRA PERSON VOL1 - 02 Level 1 - Jump and shoot stuff 101.mp3",
+    "saveAs": "music/Komiku_-_ULTRA_PERSON_VOL1_-_02_Level_1_-_Jump_and_shoot_stuff_101.mp3",
+    "source": "https://archive.org/details/Komiku-ultra_person_vol1",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "song3",
+    "by": "Komiku",
+    "recording": "Komiku - Helice Awesome Dance Adventure !! - 20 Road 3 Fight.mp3",
+    "saveAs": "music/Komiku_-_Helice_Awesome_Dance_Adventure_-_20_Road_3_Fight.mp3",
+    "source": "https://archive.org/details/Komiku-HeliceAwesomeDanceAdventure",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "final",
+    "by": "Komiku",
+    "recording": "Komiku_-_04_-_Action_Chasing.mp3",
+    "saveAs": "music/Komiku_-_04_-_Action_Chasing.mp3",
+    "source": "https://archive.org/details/Komiku-the_binge_watchers",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "menu",
+    "by": "Loyalty Freak Music",
+    "recording": "Loyalty Freak Music - ROLLER DISCO DANCE DANCE - 01 Roller Fever.mp3",
+    "saveAs": "music/Loyalty_Freak_Music_-_ROLLER_DISCO_DANCE_DANCE_-_01_Roller_Fever.mp3",
+    "source": "https://archive.org/details/LoyaltyFreakMusic-ROLLERDISCODANCEDANCE",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "charge1-3, pickup, coin, shield, lap, shot1, shot2",
+    "by": "Kenney (Digital Audio)",
+    "recording": "phaser_up_1/3/6, power_up_1/4/11, three_tone_1, laser_4/7 (.ogg)",
+    "saveAs": "kenney/",
+    "source": "https://github.com/Boyquotes/kenney-digital-audio-for-godot",
+    "licence": "CC0 1.0"
+  },
+  {
+    "sounds": "nav, select, start",
+    "by": "Kenney (Interface Sounds)",
+    "recording": "tick_002, select_002, select_006 (.wav)",
+    "saveAs": "kenney/",
+    "source": "https://github.com/Calinou/kenney-interface-sounds",
+    "licence": "CC0 1.0"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "name": "havoc-racing",
+  "version": "2.0.0",
+  "description": "An offline 3D stunt racer for desktop browsers.",
+  "scripts": {
+    "test": "vitest run tests",
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && node pack.mjs",
+    "routes": "vitest run qa/sim.test.ts",
+    "browser": "node qa/drive.mjs && node qa/pad.mjs && node qa/leaks.mjs && node qa/sound.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.19.3",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.180.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  },
+  "private": true
+}

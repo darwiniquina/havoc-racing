@@ -1,0 +1,7 @@
+node_modules/
+dist/
+release/
+.impeccable/
+__pycache__/
+qa/sheet/
+qa/*.jpg
