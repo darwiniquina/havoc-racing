@@ -61,6 +61,8 @@ export class Input {
   private pending = new Set<number>()
   private state = neutral()
   padId = ''
+  /** A button has been pressed. Some phones list a gamepad that does not exist. */
+  padUsed = false
   readonly touch = new Touch()
   menu: (key: string) => void = () => {}
   playing = () => false
@@ -125,6 +127,8 @@ export class Input {
       return Math.sign(a) * clamp((Math.abs(a) - 0.16) / 0.84)
     }
     const now = gamepad?.buttons.map((b) => b.pressed) ?? []
+    if (!gamepad) this.padUsed = false
+    else if (now.some((down, i) => down && !this.prior[i])) this.padUsed = true
     const x = axis(0),
       y = axis(1)
     const virtual = [y < -0.6, y > 0.6, x < -0.6, x > 0.6]

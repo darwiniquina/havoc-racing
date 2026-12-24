@@ -1015,7 +1015,7 @@ footer span {
 .touch #callout{top:15%}
 .touch .signal{top:24%}
 .touch #chain{right:calc(36*var(--t));top:21%}
-@media (orientation:portrait){
+@media (orientation:portrait) and (pointer:coarse){
   .touch #rotate{display:grid;place-items:center;position:fixed;inset:0;z-index:60;padding:2em;background:var(--ink);text-align:center}
   .touch #rotate p{color:var(--volt);font-size:1.3em}
 }

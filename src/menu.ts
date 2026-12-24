@@ -307,7 +307,8 @@ export class Menu {
       html = `<section class="modal guide">${back}${title(controls ? 'Controls' : 'Driving guide')}
       ${
         controls
-          ? row('tab', 'Input', pad ? 'Gamepad' : 'Keyboard') +
+          ? row('touch', 'Touch controls', touchModes[s.touch]) +
+            row('tab', 'Button list', pad ? 'Gamepad' : 'Keyboard') +
             (pad
               ? row('preset', 'Layout', s.preset === 2 ? 'Custom' : s.preset ? 'Modern' : 'Classic') +
                 `<p>${this.input.padId ? 'Gamepad connected' : 'Connect a controller and press a button.'} Left stick steers and flips. Right stick spins.</p>`

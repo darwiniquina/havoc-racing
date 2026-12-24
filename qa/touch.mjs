@@ -10,7 +10,7 @@ const browser = await chromium.launch({
   args: ['--enable-unsafe-swiftshader'],
 })
 const errors = []
-async function open(deviceScaleFactor) {
+async function open(deviceScaleFactor, disguise = false) {
   const context = await browser.newContext({
     viewport: { width: 844, height: 390 },
     deviceScaleFactor,
@@ -19,7 +19,15 @@ async function open(deviceScaleFactor) {
   })
   const page = await context.newPage()
   page.on('pageerror', (e) => errors.push(e.stack))
-  await page.addInitScript(() => {
+  // Some phones list an idle gamepad, or claim that their main pointer is a mouse.
+  await page.addInitScript((disguise) => {
+    const ghost = { id: 'uinput-fpc', connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ value: 0, pressed: false })) }
+    navigator.getGamepads = () => [ghost]
+    if (disguise) {
+      const real = window.matchMedia.bind(window)
+      window.matchMedia = (q) => (q === '(pointer: coarse)' ? real('not all') : real(q))
+      Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 0 })
+    }
     const next = []
     let time = 0
     window.requestAnimationFrame = (cb) => next.push(cb)
@@ -29,7 +37,7 @@ async function open(deviceScaleFactor) {
         next.splice(0).forEach((fn) => fn(time))
       }
     }
-  })
+  }, disguise)
   const cdp = await context.newCDPSession(page)
   const tick = (n) => page.evaluate((n) => window.tick(n), n)
   const str = (sel) => page.locator(sel).textContent({ timeout: 2000 })
@@ -166,8 +174,48 @@ async function drive() {
   assert.ok(+(await str('#speed')) < coasting, 'no button stays stuck after a pause')
 
 }
+
+/** A device that hides that it is a phone still gets controls when touched. */
+async function disguised() {
+  const { page, tick, str, down, up, tapButton } = await open(1, true)
+  await tapButton('controls')
+  assert.match(await str('[data-action="touch"]'), /Auto/)
+  await tapButton('back')
+  await page.locator('[data-action="mode5"]').click()
+  await page.evaluate(() => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyZ' }))
+    document.querySelector('[data-action="play"]').click()
+  })
+  await tick(2)
+  assert.equal(await page.locator('.pads').count(), 0)
+  await down(1, { x: 400, y: 200 })
+  await up(1)
+  assert.equal(await page.locator('.pads').count(), 1)
+}
+
+/** Set to On, the controls also show on a computer and work with a mouse. */
+async function computer() {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
+  page.on('pageerror', (e) => errors.push(e.stack))
+  await page.goto(pathToFileURL('release/Havoc Racing v2.html').href)
+  await page.waitForSelector('.home')
+  await page.click('[data-action="controls"]')
+  const arrow = await page.locator('[data-action="touch"] svg').last().boundingBox()
+  await page.mouse.click(arrow.x + arrow.width / 2, arrow.y + arrow.height / 2)
+  assert.match(await page.locator('[data-action="touch"]').textContent(), /On/)
+  await page.click('[data-action="back"]')
+  await page.click('[data-action="mode5"]')
+  await page.click('[data-action="play"]')
+  await page.locator('.gas').hover()
+  await page.mouse.down()
+  await page.waitForFunction(() => +document.querySelector('#speed').textContent > 30, null, { polling: 100, timeout: 40000 })
+  await page.screenshot({ path: 'qa/sheet/touch-computer.jpg', type: 'jpeg', quality: 88 })
+  // A tall window on a computer is still playable, with no prompt to turn a phone.
+  await page.setViewportSize({ width: 600, height: 800 })
+  assert.equal(await page.locator('#rotate').isVisible(), false)
+}
 try {
-  await Promise.all([layout(), drive()])
+  await Promise.all([layout(), drive(), disguised(), computer()])
   console.log('touch driving, tricks, pause, rotation and layout OK / errors', errors)
   assert.equal(errors.length, 0)
 } finally {

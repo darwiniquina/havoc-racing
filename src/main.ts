@@ -37,8 +37,10 @@ async function main() {
   let count = 0,
     lastBeat = 0,
     acc = 0
-  /** Automatic touch controls step aside for a connected gamepad. */
-  const touching = () => save.touch === 1 || (save.touch === 0 && coarse() && !input.padId)
+  /** A finger was the last thing used to play, whatever the device claims to be. */
+  let touched = false
+  /** Automatic touch controls step aside for a gamepad that is in use. */
+  const touching = () => save.touch === 1 || (save.touch === 0 && (touched || coarse()) && !input.padUsed)
   const layout = () => document.body.classList.toggle('touch', touching())
   const write = () => {
     storage.save(save)
@@ -99,8 +101,16 @@ async function main() {
   bindTouch(root, input.touch, (i) => {
     if (running) input.press(i)
   })
+  window.addEventListener('keydown', () => (touched = false), { capture: true })
+  window.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch') return
+    touched = true
+    input.padUsed = false
+    // Touching the screen mid-race always brings the controls up, unless they are set to Off.
+    if (running && touching() && !document.querySelector('.pads')) resume()
+  }, { capture: true })
   // Portrait covers the game with a prompt to turn the phone.
-  matchMedia('(orientation: portrait)').addEventListener('change', (e) => {
+  matchMedia('(orientation: portrait) and (pointer: coarse)').addEventListener('change', (e) => {
     if (e.matches && touching()) pause()
   })
   layout()

@@ -5,8 +5,10 @@ export type Hold = 'gas' | 'brake' | 'drift' | 'trick' | 'spinLeft' | 'spinRight
 export const touchModes = ['Auto', 'On', 'Off']
 /** Labels for the actions the HUD mentions, indexed like `bindings`. */
 export const touchNames: Record<number, string> = { 0: 'Gas', 4: 'Drift', 5: 'Trick', 7: 'stick down', 16: 'Recover' }
-/** True when the main pointer is a finger, so phones and tablets but not touch-screen laptops. */
-export const coarse = () => matchMedia('(pointer: coarse)').matches
+/** Phones and tablets, but not touch-screen laptops. Some phones report a stylus or mouse as the main pointer. */
+export const coarse = () =>
+  matchMedia('(pointer: coarse)').matches ||
+  (navigator.maxTouchPoints > 1 && /Android|iPhone|iPad|Mobile|Macintosh/.test(navigator.userAgent))
 
 /** Drops small thumb wobble, then rescales so the rest of the travel still reaches 1. */
 const past = (v: number, dead: number) => Math.sign(v) * clamp((Math.abs(v) - dead) / (1 - dead))
