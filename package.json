@@ -1,7 +1,7 @@
 {
   "name": "havoc-racing",
   "version": "2.0.0",
-  "description": "An offline 3D stunt racer for desktop browsers.",
+  "description": "A cross-platform 3D stunt racer for desktop and mobile browsers.",
   "scripts": {
     "test": "vitest run tests",
     "dev": "vite",

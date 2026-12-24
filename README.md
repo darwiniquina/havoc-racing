@@ -1,10 +1,10 @@
 # Havoc Racing
 
-**Drift hard, flip off ramps and turn every clean landing into boost.** Havoc Racing is a 3D arcade racer that runs in a browser on computers, phones and tablets, with nothing to install.
+**Drift hard, flip off ramps and turn every clean landing into boost.** Havoc Racing is a cross-platform 3D arcade racer. It runs in the browser on computers, phones and tablets, with nothing to install.
 
 ### [▶ Play it now](https://darwiniquina.github.io/havoc-racing/)
 
-Best on a desktop or laptop with a keyboard or gamepad. Phones and tablets get on-screen controls and a smaller download: about 7.5 MB to start, compared with about 21 MB on a computer. Music loads as you play.
+Play with a keyboard, a gamepad or touch. The first load is about 5 MB on a phone and 16 MB on a computer, and music loads as you play.
 
 ![A yellow hypercar barrel rolls off a ramp on Furnace Run, lands cleanly and fires its boost](docs/media/gameplay.webp)
 
@@ -17,6 +17,16 @@ Best on a desktop or laptop with a keyboard or gamepad. Phones and tablets get o
 - **There's more to find.** Shortcuts, hidden badges and broken road spans are spread around the circuits.
 
 ![A car mid-corkscrew between two rivals on Furnace Run](docs/media/corkscrew.jpg)
+
+## Play it on your phone
+
+Open the same link and hold your phone sideways. The touch controls appear on their own: steer with your left thumb, and use Gas, Drift and Trick with your right.
+
+| | |
+| --- | --- |
+| ![Drifting a pink muscle car on a phone, with the stick and Drift button held](docs/media/phone-drift.jpg) **Hold Drift and steer to charge a turbo** | ![A car upside down in a corkscrew on a phone, with the stick and Trick button held](docs/media/phone-corkscrew.jpg) **Hold Trick and push the stick to flip** |
+
+Phones get smaller textures and start on Low graphics to load faster. You can raise the graphics in Settings, or set **Touch controls** to On to try the buttons on a computer.
 
 ## Six circuits
 
@@ -45,15 +55,15 @@ Start with three cars and earn credits to unlock the other nine. They differ in 
 
 ## Quick controls
 
-| Action | Keyboard |
-| --- | --- |
-| Drive and steer | W, A, S, D |
-| Drift | Hold Space while turning |
-| Tricks | In the air, hold Left Shift + arrow keys |
-| Use items | Q, E |
-| Recover | F |
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Drive and steer | W, A, S, D | Gas, Brake and the left stick |
+| Drift | Hold Space while turning | Hold Drift while steering |
+| Tricks | In the air, hold Left Shift + arrow keys | In the air, hold Trick and push the stick |
+| Use items | Q, E | Tap the item |
+| Recover | F | Tap ↺ |
 
-Let go of the trick keys before you land so the car can level out. Gamepads work too, and keyboard and gamepad controls can be changed. On a phone, hold it sideways: steer with your left thumb and use the buttons on the right. The [player guide](docs/GUIDE.md) has the full controls, a first-trick walkthrough and scoring details.
+Let go of the trick controls before you land so the car can level out. Gamepads work too, and keyboard and gamepad controls can be changed. The [player guide](docs/GUIDE.md) has the full controls, a first-trick walkthrough and scoring details.
 
 ## Under the hood
 
@@ -77,7 +87,7 @@ npm run dev
 
 ## Good to know
 
-Havoc Racing is single-player and needs a browser with WebGL 2. It has no online multiplayer. Progress is saved in your browser.
+Havoc Racing is single-player. It needs a browser with WebGL 2. There is no online multiplayer. Progress is saved in your browser, so it doesn't carry over between devices.
 
 ## Credits
 

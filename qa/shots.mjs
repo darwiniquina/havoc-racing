@@ -1,5 +1,6 @@
 // Captures candidate README screenshots from the dev build into qa/sheet. The game's own AI drives the player's car,
-// so every frame is real gameplay. Usage: node qa/shots.mjs [menus|tracks|clip] ...
+// so every frame is real gameplay. The phone shots hand the car over to real touches first.
+// Usage: node qa/shots.mjs [menus|tracks|clip|phone] ...
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 import { mkdirSync } from 'node:fs'
@@ -14,13 +15,13 @@ const swap = (text, from, to) => {
   if (!text.includes(from)) throw Error('main.ts changed, missing: ' + from)
   return text.replace(from, to)
 }
-try {
-  const page = await browser.newPage({ viewport: { width: 1600, height: 900 } })
+async function open(options, quality) {
+  const page = await browser.newPage(options)
   page.on('pageerror', (e) => errors.push(e.stack))
   await page.route('**/src/main.ts*', async (route) => {
     const r = await route.fetch()
     let body = await r.text()
-    body = swap(body, 'screen.resize(save.quality)', 'save.quality=2;window.save=save;screen.resize(2)')
+    body = swap(body, 'screen.resize(save.quality)', `save.quality=${quality};window.save=save;screen.resize(${quality})`)
     body = swap(body, 'screen.start(race);', 'screen.start(race);window.race=race;')
     body = swap(body, 'race.step(input.take())', 'race.step(window.auto?window.auto(race):input.take())')
     await route.fulfill({ response: r, body })
@@ -70,6 +71,10 @@ try {
     await page.keyboard.press('Escape')
     await click('quit')
   }
+  return { page, tick, click, shot, look, start, leave }
+}
+async function desktop() {
+  const { page, tick, click, shot, look, start, leave } = await open({ viewport: { width: 1600, height: 900 } }, 2)
   if (wants('menus')) {
     await tick(40)
     await shot('home')
@@ -109,6 +114,45 @@ try {
     }
     await leave()
   }
+}
+/** Drifts and tricks on a phone, played with touches from the moment the AI lets go. */
+async function phone(track, car, color) {
+  const phone = { viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
+  const { page, tick, shot, look, start } = await open(phone, 1)
+  const cdp = await page.context().newCDPSession(page)
+  const touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints })
+  const middle = async (sel) => {
+    const b = await page.locator(sel).boundingBox()
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2 }
+  }
+  await start({ mode: 'Quick Race', track, car, color, difficulty: 1 })
+  await page.evaluate(() => (window.ai = window.auto))
+  let kept = 0
+  for (let i = 0; i < 300 && kept < 5; i++) {
+    await tick(5)
+    const v = await look()
+    if (v.end) break
+    if (!v.drift && !(v.air && v.left > 0.9)) continue
+    const side = await page.evaluate(() => Math.sign(window.race.player.drift.direction))
+    const thumb = { id: 1, x: 118, y: 285 }
+    const finger = { id: 2, ...(await middle(v.air ? '.trick' : '.drift')) }
+    await touch('touchStart', [thumb, finger])
+    await touch('touchMove', [v.air ? { ...thumb, x: 150, y: 325 } : { ...thumb, x: 118 + 40 * side }, finger])
+    await page.waitForFunction(() => document.querySelectorAll('.down').length === 2, null, { polling: 20 })
+    await page.waitForTimeout(60)
+    await page.evaluate(() => (window.auto = undefined))
+    await tick(v.air ? 14 : 10)
+    await shot(`phone${track}-${kept++}-${v.air ? 'trick' : 'drift'}`)
+    await touch('touchEnd', [])
+    await page.evaluate(() => (window.auto = window.ai))
+    await tick(60)
+  }
+}
+try {
+  const jobs = []
+  if (['menus', 'tracks', 'clip'].some(wants)) jobs.push(desktop())
+  if (wants('phone')) jobs.push(phone(2, 7, 6), phone(4, 11, 2), phone(5, 9, 9))
+  await Promise.all(jobs)
   console.log('errors', errors)
 } finally {
   await browser.close()
