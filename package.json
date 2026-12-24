@@ -7,8 +7,9 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "build": "tsc --noEmit && vite build && node pack.mjs",
+    "build:site": "tsc --noEmit && vite build --mode site && node pack.mjs site",
     "routes": "vitest run qa/sim.test.ts",
-    "browser": "node qa/drive.mjs && node qa/pad.mjs && node qa/leaks.mjs && node qa/sound.mjs"
+    "browser": "node qa/drive.mjs && node qa/pad.mjs && node qa/touch.mjs && npm run build:site && node qa/site.mjs && node qa/leaks.mjs && node qa/sound.mjs"
   },
   "type": "module",
   "dependencies": {

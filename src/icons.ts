@@ -23,6 +23,9 @@ const paths: Record<string, string> = {
   pause: 'M7 4v16m10-16v16',
   help: 'M12 2a10 10 0 1 0 .01 0M8 9a4 4 0 1 1 5 4l-1 2m0 3v.1',
   full: 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+  recover: 'M4 12a8 8 0 1 0 3-6M7 1v5h5',
+  camera: 'M2 7h4l2-3h8l2 3h4v13H2zM12 9a4 4 0 1 0 .01 0',
+  rear: 'M2 5h20v9q-10 5-20 0zM12 17v4M7 8l-2 3',
   map: 'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16',
   check: 'm3 13 6 6 12-14',
 }

@@ -1,4 +1,5 @@
 import { clamp, neutral } from './data'
+import { Touch } from './touch'
 
 export const bindings = [
   ['Accelerate', 'KeyW', 0, 7],
@@ -60,6 +61,7 @@ export class Input {
   private pending = new Set<number>()
   private state = neutral()
   padId = ''
+  readonly touch = new Touch()
   menu: (key: string) => void = () => {}
   playing = () => false
   capture: ((key: string | number) => void) | null = null
@@ -105,13 +107,14 @@ export class Input {
     window.addEventListener('keyup', (e) => this.held.delete(e.code))
     window.addEventListener('blur', () => this.clear())
   }
-  private press(i: number) {
+  press(i: number) {
     if ([12, 13, 16].includes(i)) this.pending.add(i)
     if ([15, 17, 18].includes(i)) this.onAction(i)
   }
   clear() {
     this.pending.clear()
     this.held.clear()
+    this.touch.clear()
     this.state = neutral()
   }
   poll() {
@@ -161,16 +164,17 @@ export class Input {
     const value = (i: number) =>
       this.held.has(this.map.keys[i]) ? 1 : (gamepad?.buttons[this.map.pad[i]]?.value ?? 0)
     const combined = (a: number, b: number) => (Math.abs(a) > Math.abs(b) ? a : b)
+    const t = this.touch.controls()
     this.state = {
-      throttle: value(0),
-      brake: value(1),
-      steer: combined(x, value(3) - value(2)),
-      drift: value(4) > 0.28,
-      stunt: value(5) > 0.28,
-      pitch: combined(-y, value(6) - value(7)),
-      roll: combined(x, value(9) - value(8)),
-      yaw: combined(axis(2), value(11) - value(10)),
-      rear: value(14) > 0.25,
+      throttle: Math.max(value(0), t.throttle),
+      brake: Math.max(value(1), t.brake),
+      steer: combined(combined(x, value(3) - value(2)), t.steer),
+      drift: value(4) > 0.28 || t.drift,
+      stunt: value(5) > 0.28 || t.stunt,
+      pitch: combined(combined(-y, value(6) - value(7)), t.pitch),
+      roll: combined(combined(x, value(9) - value(8)), t.roll),
+      yaw: combined(combined(axis(2), value(11) - value(10)), t.yaw),
+      rear: value(14) > 0.25 || t.rear,
       fire: -1,
       reset: false,
     }

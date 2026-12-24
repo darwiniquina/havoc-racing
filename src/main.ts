@@ -8,6 +8,7 @@ import { Storage } from './save'
 import { AudioEngine } from './audio'
 import { Hud } from './hud'
 import { Menu, toast } from './menu'
+import { bindTouch, coarse } from './touch'
 import './style.css'
 
 const root = document.querySelector<HTMLElement>('#ui')!
@@ -28,17 +29,26 @@ async function main() {
   const input = new Input(save)
   const audio = new AudioEngine(save)
   for (const e of ['keydown', 'pointerdown']) window.addEventListener(e, () => audio.unlock(), { once: true, capture: true })
+  // Browsers only let a finger start sound once it lifts.
+  window.addEventListener('pointerup', () => audio.unlock(), { capture: true })
   let race: Race | undefined
   let running = false
   let hud: Hud
   let count = 0,
     lastBeat = 0,
     acc = 0
-  const write = () => storage.save(save)
+  /** Automatic touch controls step aside for a connected gamepad. */
+  const touching = () => save.touch === 1 || (save.touch === 0 && coarse() && !input.padId)
+  const layout = () => document.body.classList.toggle('touch', touching())
+  const write = () => {
+    storage.save(save)
+    layout()
+  }
   function resume() {
     if (!race || race.end) return
     input.clear()
-    hud = new Hud(root, race, save, !!input.padId)
+    layout()
+    hud = new Hud(root, race, save, !!input.padId, touching())
     hud.update(count)
     running = true
   }
@@ -86,6 +96,14 @@ async function main() {
     }
     if (i === 17) audio.play('horn')
   }
+  bindTouch(root, input.touch, (i) => {
+    if (running) input.press(i)
+  })
+  // Portrait covers the game with a prompt to turn the phone.
+  matchMedia('(orientation: portrait)').addEventListener('change', (e) => {
+    if (e.matches && touching()) pause()
+  })
+  layout()
   window.addEventListener('blur', pause)
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pause()

@@ -24,14 +24,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      # gh-pages holds one commit with the built page, so the 37 MB file never piles up in history.
+      - run: npm run build:site
+      # gh-pages holds one commit with the built page, so old builds never pile up in history.
       - name: Publish to gh-pages
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir site
-          cp "release/Havoc Racing v2.html" site/index.html
           touch site/.nojekyll
           cd site
           git init -q -b gh-pages

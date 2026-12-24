@@ -22,6 +22,22 @@
 
 Select **Controls** to change bindings or choose the Modern layout with trigger throttle. The game uses the first connected controller reported by the browser. Standard gamepad mapping is recommended. The menu uses arrow keys, Enter and Esc or the D-pad, A and B.
 
+### Touch controls
+
+Phones and tablets show on-screen controls automatically, unless a gamepad is connected. To change that, use **Settings → Touch controls** (Auto, On or Off). Hold the phone sideways.
+
+| Action | Touch |
+| --- | --- |
+| Steer | Drag the stick on the left |
+| Throttle, brake | Hold Gas or Brake |
+| Drift | Hold Drift while steering. It keeps the gas on. |
+| Flip and roll | In the air, hold Trick and push the stick |
+| Horizontal spin | In the air, hold a Spin button |
+| Use an item | Tap it |
+| Recover, change camera, rear view | Round buttons at the top right |
+
+You can slide your thumb from one button to the next without lifting it. New players on phones and tablets start on Low graphics, which can be raised in Settings.
+
 ## Try a trick and a drift
 
 1. Pick Free Ride on Dustfall Canyon in the Outlaw. Hold W and follow the first straight onto the green ramp.

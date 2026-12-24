@@ -1,10 +1,10 @@
 # Havoc Racing
 
-**Drift hard, flip off ramps and turn every clean landing into boost.** Havoc Racing is a 3D arcade racer that runs in a desktop browser, with nothing to install.
+**Drift hard, flip off ramps and turn every clean landing into boost.** Havoc Racing is a 3D arcade racer that runs in a browser on computers, phones and tablets, with nothing to install.
 
 ### [▶ Play it now](https://darwiniquina.github.io/havoc-racing/)
 
-Best on a desktop or laptop with a keyboard or gamepad. The first load is about 37 MB.
+Best on a desktop or laptop with a keyboard or gamepad. Phones and tablets get on-screen controls and a smaller download: about 7.5 MB to start, compared with about 21 MB on a computer. Music loads as you play.
 
 ![A yellow hypercar barrel rolls off a ramp on Furnace Run, lands cleanly and fires its boost](docs/media/gameplay.webp)
 
@@ -53,7 +53,7 @@ Start with three cars and earn credits to unlock the other nine. They differ in 
 | Use items | Q, E |
 | Recover | F |
 
-Let go of the trick keys before you land so the car can level out. Gamepads work too, and every control can be changed. The [player guide](docs/GUIDE.md) has the full controls, a first-trick walkthrough and scoring details.
+Let go of the trick keys before you land so the car can level out. Gamepads work too, and keyboard and gamepad controls can be changed. On a phone, hold it sideways: steer with your left thumb and use the buttons on the right. The [player guide](docs/GUIDE.md) has the full controls, a first-trick walkthrough and scoring details.
 
 ## Under the hood
 
@@ -73,11 +73,11 @@ npm ci
 npm run dev
 ```
 
-`npm run build` creates the standalone game in `release/`. See the [development notes](docs/DEVELOPMENT.md) for the tests and code layout.
+`npm run build` creates the standalone game in `release/`, and `npm run build:site` creates the website in `site/`. See the [development notes](docs/DEVELOPMENT.md) for the tests and code layout.
 
 ## Good to know
 
-Havoc Racing is single-player and made for desktop browsers with WebGL 2. It has no touch controls or online multiplayer. Progress is saved in your browser.
+Havoc Racing is single-player and needs a browser with WebGL 2. It has no online multiplayer. Progress is saved in your browser.
 
 ## Credits
 

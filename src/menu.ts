@@ -15,6 +15,7 @@ import {
 import { icon, logo, symbols } from './icons'
 import { bindings, Input, keyboard, keyName, padNames, padPreset } from './input'
 import { mapCanvas } from './hud'
+import { coarse, touchModes } from './touch'
 import { Track } from './track'
 import { tracks } from './themes'
 import { newCup, recordKey, settle } from './progress'
@@ -265,7 +266,8 @@ export class Menu {
           row('effects', 'Effects', s.effects ? s.effects * 10 + '%' : 'Off') +
           row('camera', 'Chase camera', ['Classic', 'Wide', 'Close'][s.camera]) +
           row('quality', 'Graphics', ['Low', 'Balanced', 'High'][s.quality]) +
-          row('reduced', 'Reduced motion', on(s.reduced))
+          row('reduced', 'Reduced motion', on(s.reduced)) +
+          row('touch', 'Touch controls', touchModes[s.touch])
         }${btn('controls', icon('gamepad') + ' Controls', 'secondary')}
         ${btn('full', icon('full') + ' Full screen', 'link')}</section>`
     } else if (screen === 'guide' || screen === 'controls') {
@@ -273,6 +275,14 @@ export class Menu {
       const controls = screen === 'controls',
         pad = this.padTab
       const lessons = [
+        ...(document.body.classList.contains('touch')
+          ? [
+              [
+                'Touch controls',
+                'Steer with your left thumb and hold Gas with your right. Drift keeps the gas on while you turn. In the air, hold Trick and push the stick to flip or roll, or hold a Spin button. Tap a power-up to use it.',
+              ],
+            ]
+          : []),
         [
           'Drift through a turn',
           'Above 36 km/h, hold throttle and Drift while turning. Adjust the slide with steering. Sparks go blue, orange, purple, gold, then fire, and keep climbing while you slide. Release Drift for instant turbo. Wall hits cancel the charge.',
@@ -332,6 +342,19 @@ export class Menu {
       )
     if (scroll) this.root.querySelector('section')!.scrollTop = scroll
     this.focusButton(focus || initial)
+  }
+  private async fullScreen() {
+    try {
+      if (document.fullscreenElement) return await document.exitFullscreen()
+      await document.documentElement.requestFullscreen()
+    } catch {
+      // iPhones have no full screen for web pages.
+      toast(coarse() ? 'Full screen is not available in this browser' : 'Use F11 to enter full screen')
+      return
+    }
+    // Only some phones allow this. The rotate prompt covers the rest.
+    const turn = screen.orientation as ScreenOrientation & { lock?: (to: string) => Promise<void> }
+    if (coarse()) await turn.lock?.('landscape').catch(() => {})
   }
   private cancelCapture() {
     this.input.capture = null
@@ -400,11 +423,7 @@ export class Menu {
         } else if (sc === 'setup') this.home()
         return
       case 'full':
-        void (
-          document.fullscreenElement
-            ? document.exitFullscreen()
-            : document.documentElement.requestFullscreen()
-        ).catch(() => toast('Use F11 to enter full screen'))
+        void this.fullScreen()
         return
       case 'settings':
         this.show('settings')
@@ -516,6 +535,9 @@ export class Menu {
       case 'effects':
         s[id] = cycle(s[id], 11)
         this.audio.volume()
+        break
+      case 'touch':
+        s.touch = cycle(s.touch, 3)
         break
       case 'camera':
         s.camera = cycle(s.camera, 3)

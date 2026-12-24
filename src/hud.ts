@@ -2,6 +2,7 @@ import { fire, gold, levelFor, tier } from './stunts'
 import { clamp, delta, timeText, weapons, wrap } from './data'
 import { icon } from './icons'
 import { keyName, padNames } from './input'
+import { touchMarkup, touchNames } from './touch'
 import type { Race } from './race'
 import type { Save } from './save'
 import type { Track } from './track'
@@ -58,32 +59,35 @@ export class Hud {
   private nodes: Record<string, HTMLElement> = {}
   private drawMap
   private last = 0
+  private hud: Element
   private key
   constructor(
     root: HTMLElement,
     private r: Race,
     save: Save,
     pad: boolean,
+    private touch: boolean,
   ) {
     const mode = r.setup.mode,
       timed = mode === 'Stunt Challenge',
       solo = r.racers.length === 1
-    const key = (this.key = (i: number) => (pad ? padNames[save.pad[i]] || 'R stick' : keyName(save.keys[i])))
-    root.innerHTML = `<div class="hud">
+    const key = (this.key = (i: number) => (touch ? touchNames[i] : pad ? padNames[save.pad[i]] || 'R stick' : keyName(save.keys[i])))
+    root.innerHTML = `<div class="hud">${touch ? touchMarkup : ''}
      <div class="raceinfo dark"><div><small>${solo ? 'Score' : 'Position'}</small><b id="position"></b></div>
      <div><small>${timed ? 'Time left' : mode === 'Free Ride' ? 'Badges' : 'Lap'}</small><b id="lap"></b></div>
      <div><small>${mode === 'Time Trial' ? 'Lap time' : 'Time'}</small><strong id="time"></strong></div></div>
-     <button class="pause dark" data-action="pause" aria-label="Pause">${icon('pause')}</button>
+     <button class="pause dark" ${touch ? 'data-tap="18"' : 'data-action="pause"'} aria-label="Pause">${icon('pause')}</button>
      <canvas class="map" width="350" height="250"></canvas>
      <div class="signal" id="signal"></div><div id="callout"><b></b><span></span><div id="gauge"><i></i></div></div>
      <div id="chain"><b></b><span></span><i></i></div>
      <div id="hint"></div><div id="warning"></div>
-     <div class="items">${r.boxes.length ? [0, 1].map((i) => `<div class="item dark"><kbd>${key(12 + i)}</kbd><b id="item${i}">Empty</b></div>`).join('') : ''}</div>
+     <div class="items">${r.boxes.length ? [0, 1].map((i) => `<div class="item dark"${touch ? ` data-tap="${12 + i}"` : ''}>${touch ? '' : `<kbd>${key(12 + i)}</kbd>`}<b id="item${i}">Empty</b></div>`).join('') : ''}</div>
      <div class="dash dark"><div id="status"></div>
      <div class="revs"><i id="rpm"></i></div><div class="instruments"><em id="gear"></em><b id="speed"></b><small>km/h</small></div>
      <div class="meter"><i id="nitro"></i></div><div class="boostlabel"><span id="boostname">Boost</span><span id="boost"></span></div></div>
      <div id="rush"></div></div>`
     for (const el of root.querySelectorAll<HTMLElement>('[id]')) this.nodes[el.id] = el
+    this.hud = root.firstElementChild!
     this.drawMap = mapCanvas(root.querySelector('canvas')!, r.track)
   }
   private put(id: string, v: string) {
@@ -100,6 +104,7 @@ export class Hud {
       d = this.nodes
     const key = this.key
     const solo = r.racers.length === 1
+    this.hud.classList.toggle('flying', !!air)
     this.put('position', solo ? c.score.toLocaleString() : r.rank + ' / ' + r.racers.length)
     this.put(
       'lap',
@@ -210,12 +215,14 @@ export class Hud {
     let hint = ''
     if (!air && !slide && !title) {
       if (count > 0 || (c.speed === 0 && r.clock < 12))
-        hint = key(0) + '  Accelerate    •    ' + key(4) + ' + turn  Drift'
+        hint = this.touch
+          ? 'Hold Gas    •    Hold Drift and steer to slide'
+          : key(0) + '  Accelerate    •    ' + key(4) + ' + turn  Drift'
       else if (c.lap === 1 && t.ramps.some((r) => r.s > s && r.s - s < 100)) {
         hint = 'In air   ' + key(5) + ' + ' + key(7) + '  Backflip    •    Release before landing'
       } else if (c.lap === 1 && r.clock < 24 && Math.abs(t.at(s + 65).turn) > 0.008)
         hint = 'Hold ' + key(4) + ' + turn    •    Release for turbo'
-      else if (c.speed < 3 && r.clock > 6) hint = key(16) + '  Recover'
+      else if (c.speed < 3 && r.clock > 6) hint = this.touch ? 'Stuck? Tap ↺ to recover' : key(16) + '  Recover'
     }
     this.put('hint', hint)
     if (r.clock - this.last > 0.045 || this.last === 0) {

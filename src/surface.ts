@@ -6,6 +6,13 @@ import pavingURL from '../assets/road.jpg'
 import pavingNURL from '../assets/road-normal.jpg'
 import stoneURL from '../assets/rock.jpg'
 import stoneNURL from '../assets/rock-normal.jpg'
+import dayLite from '../assets/lite/sky.hdr?url'
+import duskLite from '../assets/lite/dawn.hdr?url'
+import pavingLite from '../assets/lite/road.jpg'
+import pavingNLite from '../assets/lite/road-normal.jpg'
+import stoneLite from '../assets/lite/rock.jpg'
+import stoneNLite from '../assets/lite/rock-normal.jpg'
+import {coarse} from './touch'
 
 export let daylight:T.DataTexture,dawn:T.DataTexture
 let asphalt:T.Texture,asphaltNormal:T.Texture,stone:T.Texture,stoneNormal:T.Texture
@@ -13,9 +20,13 @@ let asphalt:T.Texture,asphaltNormal:T.Texture,stone:T.Texture,stoneNormal:T.Text
 export async function loadSurfaces(){
   const hdr=new HDRLoader()
   const tex=new T.TextureLoader()
+  // Phones fetch smaller files. The single-file game already holds the full set, so it skips these.
+  const urls=!__STANDALONE__&&coarse()
+    ?[dayLite,duskLite,pavingLite,pavingNLite,stoneLite,stoneNLite]
+    :[dayURL,duskURL,pavingURL,pavingNURL,stoneURL,stoneNURL]
   ;[daylight,dawn,asphalt,asphaltNormal,stone,stoneNormal]=await Promise.all([
-    hdr.loadAsync(dayURL),hdr.loadAsync(duskURL),tex.loadAsync(pavingURL),tex.loadAsync(pavingNURL),
-    tex.loadAsync(stoneURL),tex.loadAsync(stoneNURL)])
+    hdr.loadAsync(urls[0]),hdr.loadAsync(urls[1]),tex.loadAsync(urls[2]),tex.loadAsync(urls[3]),
+    tex.loadAsync(urls[4]),tex.loadAsync(urls[5])])
   for(const sky of [daylight,dawn]) sky.mapping=T.EquirectangularReflectionMapping
   for(const m of [asphalt,asphaltNormal,stone,stoneNormal]){
     m.wrapS=m.wrapT=T.RepeatWrapping

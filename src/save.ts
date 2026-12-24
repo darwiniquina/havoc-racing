@@ -1,5 +1,6 @@
 import { cars, levels, modes, paint, type Setup } from './data'
 import { keyboard, padPreset } from './input'
+import { coarse } from './touch'
 
 export interface Cup {
   round: number
@@ -29,6 +30,8 @@ export interface Save {
   quality: number
   reduced: boolean
   camera: number
+  /** On-screen controls: automatic, always on or always off. */
+  touch: number
 }
 export function fresh(): Save {
   return {
@@ -55,9 +58,10 @@ export function fresh(): Save {
     level: 6,
     tune: 7,
     effects: 7,
-    quality: 1,
+    quality: coarse() ? 0 : 1,
     reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
     camera: 0,
+    touch: 0,
   }
 }
 const valid = (i: number, n: number) => Number.isInteger(i) && i >= 0 && i < n
@@ -68,7 +72,7 @@ export function restore(s: Save): Save {
   for (const key of ['sound', 'reduced'] as const) if (typeof s[key] === 'boolean') d[key] = s[key]
   for (const key of ['credits', 'wins'] as const)
     if (Number.isSafeInteger(s[key]) && s[key] >= 0) d[key] = s[key]
-  for (const key of ['quality', 'camera', 'preset'] as const) if (valid(s[key], 3)) d[key] = s[key]
+  for (const key of ['quality', 'camera', 'preset', 'touch'] as const) if (valid(s[key], 3)) d[key] = s[key]
   for (const key of ['level', 'tune', 'effects'] as const) if (valid(s[key], 11)) d[key] = s[key]
   // Saves from before the music slider only had an on/off switch.
   if ((s as { music?: boolean }).music === false && s.tune === undefined) d.tune = 0

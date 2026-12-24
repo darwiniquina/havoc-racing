@@ -1,5 +1,6 @@
 import {pit} from './garage'
 import {gold,sparkColors} from './stunts'
+import {coarse} from './touch'
 import * as T from 'three'
 import { Track } from './track'
 import { clamp, delta, wrap } from './data'
@@ -100,7 +101,8 @@ export class View {
     this.renderer.setPixelRatio(
       Math.min(
         devicePixelRatio,
-        [0.78, 1.12, 1.65][quality],
+        // Phones report few, dense pixels, so the desktop caps would look blurry there.
+        (coarse() ? [1.3, 1.8, 2.4] : [0.78, 1.12, 1.65])[quality],
         Math.sqrt([875000, 1800000, 3550000][quality] / (w * h)),
       ),
     )
